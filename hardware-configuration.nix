@@ -14,12 +14,12 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/e90bc529-000f-49ea-807f-afdb57f9c1d8";
+    { device = "/dev/disk/by-uuid/612246fd-8918-417b-88b5-4e947e4eadf6";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/03E6-C0B3";
+    { device = "/dev/disk/by-uuid/80EB-C8BF";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
@@ -30,7 +30,10 @@
       fsType = "ext4";
     };
 
-  swapDevices = [ ];
+  swapDevices = [
+    {
+      device="/dev/disk/by-uuid/33f408a1-9960-4d4d-aff5-023f330e33d7";
+}];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's

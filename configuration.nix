@@ -12,6 +12,30 @@
     efi.canTouchEfiVariables = true;
   };
 
+  boot.initrd.availableKernelModules = ["i2c_hid" "i2c_hid_acpi" "hid_multitouch"];
+
+  # Early KMS for Intel GPU
+  boot.initrd.kernelModules = [ "i915" ];
+
+  # Enable NVIDIA proprietary driver
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;       # helps with suspend/resume
+    powerManagement.finegrained = false; # start with false, can try true later
+    open = true;                        # use proprietary, not open driver
+  };
+
+  # (Optional but recommended: PRIME offloading)
+  hardware.nvidia.prime = {
+    offload.enable = true;
+    intelBusId = "PCI:0:2:0";
+    nvidiaBusId = "PCI:1:0:0";
+  };
+
+
+
   networking = {
     hostName = "nixos"; # Define your hostname.
 
@@ -28,8 +52,10 @@
   time.timeZone = "Europe/London";
 
   programs = {
+
+    steam.enable = true;
    
-     hyprland = {
+    hyprland = {
       enable = true;
       xwayland.enable = true;
     };
@@ -49,13 +75,13 @@
       };
     };
 
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-    };
-  
+    #steam = {
+    #  enable = true;
+    #  remotePlay.openFirewall = true;
+    #  dedicatedServer.openFirewall = true;
+    #  localNetworkGameTransfers.openFirewall = true;
+    #};
+    
   };
 
   xdg.portal = {
@@ -82,7 +108,7 @@
 
   services = {
     v2raya.enable = true;
-
+    v2raya.cliPackage = pkgs.xray;
     # Enable the X11 windowing system.
     xserver.enable = true;
 
@@ -156,12 +182,13 @@
   environment.systemPackages = with pkgs; [
     vim
     gnugrep
+    libinput
   ];
 
   fonts.packages = with pkgs; [
     fira-mono
     font-awesome
-    vazir-fonts
+    vazirmatn
     #(nerdfonts.override {fonts=["FiraCode" "NerdFontsSymbolsOnly"];})
   ];
 
@@ -170,6 +197,6 @@
     "f /var/www/html/index.php - - - - <?php phpinfo();"
   ];
 
-  system.stateVersion = "23.11"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Did you read the comment?
 
 }

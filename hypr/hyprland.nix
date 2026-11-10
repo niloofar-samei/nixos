@@ -12,13 +12,14 @@
 
   # See https://wiki.hyprland.org/Configuring/Keywords/ for more
   exec-once = [
-    "waybar & nm-applet & hyprpaper & mako & udiskie & librewolf"
+    "nm-applet & hyprpaper & swaync & mako & udiskie & librewolf & xhost + local: & wl-paste --watch cliphist store"
     "swayidle -w timeout 900  'hyprlock'"
   ];
 
   "$terminal" = "terminator";
   "$fileManager" = "pcmanfm";
-  "$menu" = "rofi -show drun -show-icons -theme android_notification";
+  "$menu" = "rofi -show drun -show-icons -theme arthur";
+  "$cliphist" = "cliphist list | rofi -dmenu -themee arthur | cliphist decode | wl-copy";
   "$hyprshot" = "hyprshot -m output --clipboard-only";
   "$hyprlock" = "hyprlock";
 
@@ -93,7 +94,7 @@
 
   # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
   dwindle = {
-    pseudotile = "yes"; # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
+    #pseudotile = "yes"; # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
     preserve_split = "yes"; # you probably want this
   };
 
@@ -103,9 +104,11 @@
   };
 
   # See https://wiki.hyprland.org/Configuring/Variables/ for more
-  gestures = {
-    workspace_swipe = "off";
-  };
+  #gestures = {
+  #  workspace_swipe = "off";
+  #};
+
+  gesture = "3, horizontal, workspace";
 
   # See https://wiki.hyprland.org/Configuring/Variables/ for more
   misc = {
@@ -124,7 +127,7 @@
   # Example windowrule v2
   # windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
   # See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
-  windowrulev2 = "suppressevent maximize, class:.*"; # You'll probably like this.
+#  windowrule = "suppressevent maximize, class:.*"; # You'll probably like this.
 
 
   # See https://wiki.hyprland.org/Configuring/Keywords/ for more
@@ -138,8 +141,9 @@
     "$mainMod, E, exec, $fileManager"
     "$mainMod, SPACE, togglefloating,"
     "$mainMod, D, exec, $menu"
-    "$mainMod, P, pseudo," # dwindle
-    "$mainMod, V, togglesplit," # dwindle
+    "$mainMod, C, exec, $cliphist"
+    #"$mainMod, P, pseudo," # dwindle
+    "$mainMod, V, layoutmsg, togglesplit," # dwindle
     "$mainMod, W, fullscreen,"
     ", PRINT, exec, $hyprshot"
     "$mainMod, DELETE, exec, $hyprlock"

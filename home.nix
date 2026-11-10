@@ -1,12 +1,14 @@
 { config, pkgs, lib, fg42, ... }:
 
 {
-  nixpkgs.config.allowUnfree = true;
+#  nixpkgs.config.allowUnfree = true;
   
   home = {
     username = "niloofar";
     homeDirectory = "/home/niloofar";
-    stateVersion = "24.11";
+    #stateVersion = "24.11";
+    #stateVersion =  "25.11";
+    stateVersion =   "26.05";
 
     sessionVariables = {                                                                                        
       http_proxy = "http://127.0.0.1:7890";
@@ -15,17 +17,26 @@
 
     packages = with pkgs; [
 
-      #utils
-      amnezia-vpn
+      blender
+      ## utils
+      #krita
+      openssl
+      #amnezia-vpn
       ack
       aria2
+      btop
+      cliphist
       cmatrix
       file
       htop
-      xorg.xhost
-      #hiddify-app
+      # xorg.xhost
+      xhost
+      # hiddify-app
       nix-tree
+      nodejs_22
+      npm-check
       sshfs
+      prisma
       #thefuck
       tldr
       tmux
@@ -38,57 +49,68 @@
       wget
       whois
       zip
+      curl
 
-      # desktop
+      ## desktop
       hyprland
       hyprlock
       hyprpaper
       hyprshot
       networkmanagerapplet
-      rofi-wayland
+      # rofi-wayland
+      rofi
       wl-clipboard
 
-      # gui
-      libsForQt5.ark
-      blender
-      #darktable
-      libsForQt5.dolphin
-      gimp
-      graphite-kde-theme
-      inkscape
+      ## gui
+      kdePackages.ark
+      #blender
+      darktable
+      kdePackages.dolphin
+      #gimp
+      # graphite-kde-theme
+      #inkscape
       libreoffice
-      libsForQt5.filelight
-      libsForQt5.konsole
-      libsForQt5.qt5ct
-      libsForQt5.qt5ct
+      kdePackages.filelight
+      kdePackages.konsole
+      # kdePackages.qt5ct
+      # kdePackages.qt5ct
       lxappearance
-      obs-studio
+      # obs-studio
       pavucontrol
-      #pcmanfm
-      #jetbrains.pycharm-community-src
+      # pcmanfm
+      # jetbrains.pycharm-community-src
       steam
-      sublime3
+      sublime4
+      ###vscode
       telegram-desktop
       terminator
-      vlc
+      # vlc
       zafiro-icons
 
-      # browsers
+      ## browsers
       firefox
-      librewolf
+      # librewolf
 
-      # code
-      clang-tools
-      clojure
-      clojure-lsp
-      fg42.outputs.packages.x86_64-linux.default
+      ## code
+      #clang-tools
+      #clojure
+      #clojure-lsp
+      # fg42.outputs.packages.x86_64-linux.default
+      fg42
       git
-      leiningen
-      libpqxx
-      php
-      php83Packages.composer
+      #leiningen
+      #libpqxx
+      #php
+      #php83Packages.composer
+      #postgresql
+      #rustc
+      #cargo
       vim
-      virtualenv
+      #virtualenv
+      #nodejs_22
+      #yarn
+      #typescript
+      # react-static
     ];
   };
 
@@ -149,6 +171,7 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "hyprlang";
     settings = lib.mkForce (import ./hypr/hyprland.nix);
     package = pkgs.hyprland;
     xwayland.enable = true;
