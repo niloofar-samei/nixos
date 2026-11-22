@@ -1,14 +1,11 @@
 { config, pkgs, lib, fg42, ... }:
 
 {
-#  nixpkgs.config.allowUnfree = true;
   
   home = {
     username = "niloofar";
     homeDirectory = "/home/niloofar";
-    #stateVersion = "24.11";
-    #stateVersion =  "25.11";
-    stateVersion =   "26.05";
+    stateVersion = "26.05";
 
     sessionVariables = {                                                                                        
       http_proxy = "http://127.0.0.1:7890";
@@ -17,27 +14,21 @@
 
     packages = with pkgs; [
 
-      blender
-      ## utils
-      #krita
+      #blender
       openssl
-      #amnezia-vpn
+      python3
       ack
       aria2
-      btop
+      #btop
       cliphist
-      cmatrix
       file
       htop
-      # xorg.xhost
       xhost
-      # hiddify-app
       nix-tree
       nodejs_22
       npm-check
       sshfs
       prisma
-      #thefuck
       tldr
       tmux
       traceroute
@@ -51,66 +42,54 @@
       zip
       curl
 
-      ## desktop
+      # desktop
       hyprland
       hyprlock
       hyprpaper
       hyprshot
       networkmanagerapplet
-      # rofi-wayland
       rofi
       wl-clipboard
 
-      ## gui
+      # gui
       kdePackages.ark
-      #blender
       darktable
       kdePackages.dolphin
       #gimp
-      # graphite-kde-theme
       #inkscape
-      libreoffice
+      #libreoffice
       kdePackages.filelight
       kdePackages.konsole
-      # kdePackages.qt5ct
-      # kdePackages.qt5ct
       lxappearance
-      # obs-studio
+      #obs-studio
       pavucontrol
-      # pcmanfm
-      # jetbrains.pycharm-community-src
-      steam
-      sublime4
-      ###vscode
+      #pcmanfm
+      #jetbrains.pycharm-community-src
+      #steam
+      #sublime4
       telegram-desktop
       terminator
-      # vlc
+      #vlc
       zafiro-icons
 
-      ## browsers
+      # browsers
       firefox
-      # librewolf
+      #librewolf
 
-      ## code
+      # code
       #clang-tools
       #clojure
       #clojure-lsp
-      # fg42.outputs.packages.x86_64-linux.default
-      fg42
+      #fg42.outputs.packages.x86_64-linux.default
       git
       #leiningen
       #libpqxx
       #php
       #php83Packages.composer
-      #postgresql
-      #rustc
-      #cargo
       vim
       #virtualenv
-      #nodejs_22
-      #yarn
-      #typescript
-      # react-static
+
+      pkgs.font-awesome
     ];
   };
 
@@ -163,6 +142,20 @@
     style = builtins.readFile ./waybar/style.css;
   };
 
+  services.swaync = {
+    enable = true;
+
+    settings = {
+      "notification-visibility" = {
+        telegram = {
+          state = "muted";
+          "desktop-entry" = "^org\\.telegram\\.desktop$";
+        };
+      };
+
+    };
+  };
+
   services.gpg-agent = {
     enable = true;
     defaultCacheTtl = 1800;
@@ -171,8 +164,9 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
-    configType = "hyprlang";
-    settings = lib.mkForce (import ./hypr/hyprland.nix);
+    configType = "lua";
+    extraConfig = builtins.readFile ./hypr/hyprland.lua;
+    #settings = lib.mkForce (import ./hypr/hyprland.nix);
     package = pkgs.hyprland;
     xwayland.enable = true;
 

@@ -4,6 +4,7 @@
     position = "top"; # Waybar position (top|bottom|left|right)
     height = 24; # Waybar height (to be removed for auto height)
     spacing = 4; # Gaps between modules (4px)
+    reload_style_on_change = true;
     modules-left = [
       "hyprland/workspaces"
     ];
@@ -27,7 +28,7 @@
       disable-scroll = true;
       # all-outputs = true;
       warp-on-scroll = false;
-      on-click = "activate";
+      #on-click = "activate";
       urgent = "";
       active = "";
       # default = "";
@@ -79,12 +80,16 @@
       format-icons = [ "" "" "" "" "" ];
     };
     network = {
-      format-wifi = "{essid} ({signalStrength}%) ";
-      format-ethernet = "{ipaddr}/{cidr} ";
+      format-wifi = "<span font_family='JetBrainsMono Nerd Font'>{essid} ({signalStrength}%)</span> ";
+      format-ethernet = "<span font_family='JetBrainsMono Nerd Font'>{ipaddr}/{cidr}</span> ";
+
+      #format-wifi = "{essid} ({signalStrength}%) ";
+      #format-ethernet = "{ipaddr}/{cidr} ";
       tooltip-format = "{ifname} via {gwaddr} ";
       format-linked = "{ifname} (No IP) ";
       format-disconnected = "Disconnected ⚠";
-      format-alt = "{ifname}: {ipaddr}/{cidr}";
+      #format-alt = "{ifname}: {ipaddr}/{cidr}";
+      format-alt = "<span font_family='JetBrainsMono Nerd Font'>{ifname}: {ipaddr}/{cidr}</span>";
     };
     pulseaudio = {
       scroll-step = 5;

@@ -9,6 +9,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+      
+    waybar.url = "github:Alexays/Waybar";
 
     stylix = {
       url = "github:danth/stylix";
@@ -17,11 +19,11 @@
 
     fg42 = {
       url = "git+https://git.sr.ht/~lxsameer/FG42";
-      inputs.nixpkgs.follows = "nixpkgs";
+      #inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, fg42, stylix, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, fg42, stylix, waybar, ... }: {
     nixosConfigurations = {
       nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -29,6 +31,11 @@
           ./configuration.nix
           ./stylix.nix
           stylix.nixosModules.stylix
+          
+          {
+            nixpkgs.overlays = [ waybar.overlays.default ];
+          }
+
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

@@ -6,6 +6,14 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Allow the Nix daemon to access the internet through v2rayA.
+  systemd.services.nix-daemon.environment = {
+    http_proxy = "http://127.0.0.1:20171";
+    https_proxy = "http://127.0.0.1:20171";
+    HTTP_PROXY = "http://127.0.0.1:20171";
+    HTTPS_PROXY = "http://127.0.0.1:20171";
+  };
+
   # Bootloader.
   boot.loader = {
     systemd-boot.enable = true;
