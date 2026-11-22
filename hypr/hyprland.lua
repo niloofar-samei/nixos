@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 --local terminal    = "kitty"
-local terminal = "konsole"
+local terminal = "terminator"
 local fileManager = "dolphin"
 --local menu        = "hyprlauncher"
 local menu = "rofi -show drun -show-icons -theme arthur"
