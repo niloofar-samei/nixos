@@ -6,6 +6,15 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  nix.settings.extra-experimental-features = [
+    "configurable-impure-env"
+  ];
+
+  nix.settings.impure-env = [
+    "http_proxy=http://127.0.0.1:20171"
+    "https_proxy=http://127.0.0.1:20171"
+  ];
+
   # Allow the Nix daemon to access the internet through v2rayA.
   systemd.services.nix-daemon.environment = {
     http_proxy = "http://127.0.0.1:20171";

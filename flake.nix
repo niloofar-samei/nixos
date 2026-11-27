@@ -23,7 +23,11 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, fg42, stylix, waybar, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, stylix, waybar, ... }:
+  let
+    system = "x86_64-linux";
+    fg42 = inputs.fg42.homeManagerModules.${system};
+  in {
     nixosConfigurations = {
       nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -40,7 +44,13 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.niloofar = import ./home.nix;
+
+            home-manager.users.niloofar = {
+              imports = [
+                ./home.nix
+                fg42.default
+              ];
+            };
 
             # Optionally, use home-manager.extraSpecialArgs to pass
             # arguments to home.nix

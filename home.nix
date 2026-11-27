@@ -95,6 +95,24 @@
 
   programs.home-manager.enable = true;
 
+  programs.fg42 = {
+    enable = true;
+
+    extraModules = [
+      {
+        fg42.emacs = pkgs.emacs-pgtk;
+        fg42.fonts = [
+          pkgs.udev-gothic-nf
+        ];
+
+        fg42.font = {
+          name = "JetBrainsMono Nerd Font";
+          size = 11;
+        };
+      }
+    ];
+  };
+
   programs.tmux = {
       enable = true;
       terminal = "tmux-256color";
@@ -130,9 +148,13 @@
 
   programs.emacs = {
     enable = true;
+    package = pkgs.emacs-pgtk;
+
     extraPackages = epkgs: [
       epkgs.nix-mode
       epkgs.magit
+      epkgs.base16-theme
+      epkgs.f
     ];
   };
 
